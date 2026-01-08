@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Oil - AI Rekomendasi Oli</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for premium look -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Sidebar / Branding Area -->
+        <div class="branding">
+            <div class="logo-area">
+                <i class="fa-solid fa-robot fa-3x"></i>
+                <h1>Smart Oil</h1>
+                <p>Asisten Cerdas Kendaraan Anda</p>
+            </div>
+            <div class="decorative-circle"></div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="content">
+            <header>
+                <h2>AI Rekomendasi Oli</h2>
+                <button id="settings-btn" class="icon-btn" title="Pengaturan API Key"><i
+                        class="fa-solid fa-gear"></i></button>
+            </header>
+
+            <div id="settings-panel" class="hidden">
+                <div class="input-group">
+                    <label>OpenRouter API Key</label>
+                    <input type="text" id="api-key-input" placeholder="sk-or-..." style="-webkit-app-region: no-drag;">
+                </div>
+                <button id="save-key-btn" class="secondary-btn">Simpan Key</button>
+            </div>
+
+            <form id="oil-form">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Jenis Kendaraan</label>
+                        <select id="type" required>
+                            <option value="">-- Pilih --</option>
+                            <option value="Motor">Motor</option>
+                            <option value="Mobil">Mobil</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Merek Kendaraan</label>
+                        <select id="brand" required>
+                            <option value="">-- Pilih --</option>
+                            <!-- Options populated via JS or generic list -->
+                            <option value="Honda">Honda</option>
+                            <option value="Yamaha">Yamaha</option>
+                            <option value="Toyota">Toyota</option>
+                            <option value="Suzuki">Suzuki</option>
+                            <option value="Kawasaki">Kawasaki</option>
+                            <option value="Daihatsu">Daihatsu</option>
+                            <option value="Mitsubishi">Mitsubishi</option>
+                            <option value="Mazda">Mazda</option>
+                            <option value="Lainnya">Lainnya...</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group full-width">
+                        <label>Tipe / Model Kendaraan <span class="hint">Contoh: Vario 160 / Avanza</span></label>
+                        <input type="text" id="model" placeholder="Masukkan model kendaraan..." required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Tahun Kendaraan</label>
+                        <input type="number" id="year" placeholder="Contoh: 2022" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Kapasitas Mesin (cc)</label>
+                        <input type="number" id="cc" placeholder="Contoh: 150" required>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" id="submit-btn" class="primary-btn">
+                        <span class="btn-text">Dapatkan Rekomendasi Oli</span>
+                        <div class="loader hidden"></div>
+                    </button>
+                </div>
+            </form>
+
+            <div id="result-area" class="result-card hidden">
+                <div class="result-header">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <h3>Rekomendasi AI</h3>
+                </div>
+                <div id="result-content" class="markdown-body">
+                    <!-- Result goes here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Shapes -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+
+    <script src="renderer.js"></script>
+</body>
+
+</html>
